@@ -1,11 +1,11 @@
 # agents
 
 The AI-agent kit I use and share. It starts with skills for Claude Code: plain folders you can browse, read and
-copy. It also has guides to ways of working with agents. More kinds will join as they are ready: commands and
-prompts. Each skill's own README is its front page.
+copy. It also has guides to ways of working with agents, an instructions-file starter to copy, and prompts to paste.
+Each skill's own README is its front page.
 
-Everything here is meant to be useful to you, not only to me: each skill and guide works without my setup, or says
-plainly what it needs. If something falls short of that, [an issue](CONTRIBUTING.md) saying so helps.
+Everything here is meant to be useful to you, not only to me: each skill, guide, template and prompt works without my
+setup, or says plainly what it needs. If something falls short of that, [an issue](CONTRIBUTING.md) saying so helps.
 
 ## Skills
 
@@ -64,6 +64,20 @@ Ways of working you read, as opposed to skills an agent runs. The [guides index]
 | [Working with subagents](guides/working-with-subagents.md) | When a subagent is worth its cost, how to brief and verify one, and how to run an adversarial review. |
 | [Backing up your Claude Code folder](guides/backing-up-claude-code.md) | Backing up settings, skills, memory and transcripts to a private remote, keeping transcripts private, and rotating a secret that lands in a chat. |
 
+## Templates
+
+Files to copy into your own project and fill in.
+
+| Template | What it is for |
+| --- | --- |
+| [`AGENTS-starter.md`](templates/AGENTS-starter.md) | A short starter for your agent's instructions file: commands, rules with reason and trap, an optional menu. |
+
+## Prompts
+
+[Operating prompts](prompts/README.md) are short prompts you paste to an agent at a given moment, such as after a
+merge that deploys or when a review has returned findings. Five are written out; the rest point to the skill or guide
+that covers them.
+
 ## Use with Claude Code
 
 Each skill installs as a Claude Code plugin. Add the marketplace once, then install what you want:
@@ -119,6 +133,10 @@ Markdown that another agent can read, but those parts need that agent's own equi
  ├── instructing-coding-agents.md
  ├── working-with-subagents.md
  └── backing-up-claude-code.md
+ templates/
+ └── AGENTS-starter.md   copy to your project root as AGENTS.md
+ prompts/
+ └── README.md           the operating prompts
  .claude-plugin/marketplace.json     the only plugin packaging file; Claude Code installs from it
 ```
 
