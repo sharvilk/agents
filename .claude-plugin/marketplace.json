@@ -117,6 +117,28 @@
       "dependencies": [
         "todo-sync"
       ]
+    },
+    {
+      "name": "sniff",
+      "source": "./skills/sniff",
+      "skills": ".",
+      "description": "Checks or writes anything a person sees and then acts on (a screen, flow, email, push or button) for whether it gets them to do the right thing, honestly: at most five fixes graded by evidence, and the tactics it rejected.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Sharvil Kadam",
+        "url": "https://github.com/sharvilk"
+      },
+      "license": "Apache-2.0",
+      "repository": "https://github.com/sharvilk/agents",
+      "homepage": "https://github.com/sharvilk/agents",
+      "keywords": [
+        "product",
+        "design",
+        "ux",
+        "copywriting",
+        "behavioural-science",
+        "ethics"
+      ]
     }
   ]
 }

@@ -20,6 +20,10 @@ of project, not only in code.
 | [`away-loop`](skills/away-loop/README.md) | Keeps a session working, visibly, while you are away for hours, and gives one summary when you return. |
 | [`on-loop`](skills/on-loop/README.md) | Keeps a session working a project's roadmap while you come and go, and logs each decision it makes for you to keep, change or veto. |
 
+**away-loop or on-loop?** away-loop is for hours away on a plan you approved, and stops at your first message back.
+on-loop works a roadmap while you come and go, and logs each decision for you to keep, change or veto. Each README
+has a section comparing the two.
+
 ### Engineering
 
 Reviewing and building software: plans, pull requests and code.
@@ -28,9 +32,13 @@ Reviewing and building software: plans, pull requests and code.
 | --- | --- |
 | [`crossfire`](skills/crossfire/README.md) | Reviews a plan, design doc, pull request or open decision before you build it, with independent read-only reviewers and a fixed gate. |
 
-**away-loop or on-loop?** away-loop is for hours away on a plan you approved, and stops at your first message back.
-on-loop works a roadmap while you come and go, and logs each decision for you to keep, change or veto. Each README
-has a section comparing the two.
+### Product
+
+What users see and do, and whether the push to do it is honest.
+
+| Skill | What it does |
+| --- | --- |
+| [`sniff`](skills/sniff/README.md) | Checks or writes anything a person sees and then acts on (a screen, flow, email, push or button) for whether it gets them to do the right thing, honestly: at most five fixes graded by evidence, and the tactics it rejected and why. |
 
 ### Skills for the chat apps
 
@@ -49,6 +57,8 @@ Ways of working you read, as opposed to skills an agent runs. The [guides index]
 | --- | --- |
 | [Writing your own gates](guides/writing-gates.md) | Turning a mistake you keep fixing by hand into a check that runs by itself, and keeping that check honest. |
 | [Documenting projects](guides/documenting-projects.md) | Making the repository the record of decisions, so nothing important lives only in a chat. |
+| [Instructing your coding agents](guides/instructing-coding-agents.md) | What a standing instructions file is for, how to write a rule an agent follows, and the rules worth having. |
+| [Working with subagents](guides/working-with-subagents.md) | When a subagent is worth its cost, how to brief and verify one, and how to run an adversarial review. |
 
 ## Use with Claude Code
 
@@ -69,7 +79,8 @@ writes and runs.
 `$CLAUDE_CONFIG_DIR/skills/<name>/` if you set that variable). The exception is `skills/chat-apps/`: its skills are
 for the chat apps and are uploaded there, never copied into Claude Code. `checkpoint`, `away-loop` and `on-loop` need
 `todo-sync` copied too. `crossfire` also uses its two agent files, copied from `skills/crossfire/agents/` to
-`~/.claude/agents/`: they are recommended, because they make its reviewers read-only.
+`~/.claude/agents/`: they are recommended, because they make its reviewers read-only. `sniff` uses its checker agent
+the same way, copied from `skills/sniff/agents/` to `~/.claude/agents/`.
 
 **To update**, open `/plugin`, go to Installed and choose "Update now", or run `claude plugin update <name>@agents`
 in a shell. Auto-update is off by default for a third-party marketplace; turn it on from `/plugin` under
@@ -82,8 +93,8 @@ no installed plugin needs any more ([plugin dependencies](https://code.claude.co
 ## Use with other agents
 
 The skills are written for Claude Code and use its features: scheduled jobs in `away-loop` and `on-loop`,
-subagents and agent files in `crossfire`, and the variables that give the session id and the skill's own folder
-(`${CLAUDE_SESSION_ID}`, `${CLAUDE_SKILL_DIR}`) in `todo-sync` and `checkpoint`. The instructions are plain
+subagents and agent files in `crossfire` and `sniff`, and the variables that give the session id and the skill's
+own folder (`${CLAUDE_SESSION_ID}`, `${CLAUDE_SKILL_DIR}`) in `todo-sync` and `checkpoint`. The instructions are plain
 Markdown that another agent can read, but those parts need that agent's own equivalents.
 
 ## Layout
@@ -95,11 +106,14 @@ Markdown that another agent can read, but those parts need that agent's own equi
  ├── away-loop/
  ├── crossfire/          its two reviewer agents are in crossfire/agents/
  ├── on-loop/
+ ├── sniff/              its checker agent is in sniff/agents/
  └── chat-apps/          skills for the ChatGPT and claude.ai apps, uploaded as ZIPs; not a plugin
  guides/
  ├── README.md           the index of guides
  ├── writing-gates.md
- └── documenting-projects.md
+ ├── documenting-projects.md
+ ├── instructing-coding-agents.md
+ └── working-with-subagents.md
  .claude-plugin/marketplace.json     the only plugin packaging file; Claude Code installs from it
 ```
 
