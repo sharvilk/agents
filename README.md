@@ -4,6 +4,9 @@ The AI-agent kit I use and share. It starts with skills for Claude Code: plain f
 copy. It also has guides to ways of working with agents. More kinds will join as they are ready: commands and
 prompts. Each skill's own README is its front page.
 
+Everything here is meant to be useful to you, not only to me: each skill and guide works without my setup, or says
+plainly what it needs. If something falls short of that, [an issue](CONTRIBUTING.md) saying so helps.
+
 ## Skills
 
 Each Claude Code skill has one category, named by what it is about; the chat apps' skills have a section of their own.
@@ -47,7 +50,7 @@ with the plugin system below.
 
 | Skill | What it does |
 | --- | --- |
-| [`chat-apps`](skills/chat-apps/README.md) | Two skills, `chat-save` and `chat-restore`, plus a Mac script: save a ChatGPT or claude.ai conversation into a verified archive, keep it in a private GitHub repo, and continue it in a new chat. |
+| [`chat-apps`](skills/chat-apps/README.md) | Save a long ChatGPT or claude.ai chat as a ZIP and continue it in a new one. claude.ai: any plan, with code execution on. ChatGPT: saving needs Business, Enterprise, Healthcare or Edu (checked on 2026-11-25); other plans can continue from a ZIP. Mac filing in a private GitHub repo is optional. |
 
 ## Guides
 
@@ -59,6 +62,7 @@ Ways of working you read, as opposed to skills an agent runs. The [guides index]
 | [Documenting projects](guides/documenting-projects.md) | Making the repository the record of decisions, so nothing important lives only in a chat. |
 | [Instructing your coding agents](guides/instructing-coding-agents.md) | What a standing instructions file is for, how to write a rule an agent follows, and the rules worth having. |
 | [Working with subagents](guides/working-with-subagents.md) | When a subagent is worth its cost, how to brief and verify one, and how to run an adversarial review. |
+| [Backing up your Claude Code folder](guides/backing-up-claude-code.md) | Backing up settings, skills, memory and transcripts to a private remote, keeping transcripts private, and rotating a secret that lands in a chat. |
 
 ## Use with Claude Code
 
@@ -113,7 +117,8 @@ Markdown that another agent can read, but those parts need that agent's own equi
  ├── writing-gates.md
  ├── documenting-projects.md
  ├── instructing-coding-agents.md
- └── working-with-subagents.md
+ ├── working-with-subagents.md
+ └── backing-up-claude-code.md
  .claude-plugin/marketplace.json     the only plugin packaging file; Claude Code installs from it
 ```
 

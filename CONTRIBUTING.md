@@ -7,6 +7,13 @@ Thanks for taking an interest. Please read this first, because this repo works d
 Everything here is generated from a private source and published as a copy. Nothing is edited in this repo
 directly, so a change made here would be overwritten by the next publish.
 
+## What belongs here
+
+Only things that are useful to someone other than me. A skill or guide joins when a real kind of person needs it, it
+works without my setup (or says plainly what it needs), it adds something the tools' own docs and well-known repos do
+not, and it gives you something useful within a few minutes. If something here misses that bar for you, say so in an
+issue.
+
 ## What helps
 
 - **Issues are welcome.** A bug, a confusing passage in a skill, a case a skill handles badly, or an idea. Say which
