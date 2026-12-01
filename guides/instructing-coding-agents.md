@@ -31,6 +31,8 @@ checks run. Leave out how a feature works (the code and its README), a history o
 current status of a project (the roadmap), a fact about one task (its brief) and long procedures (a skill the file
 names).
 
+To start from a short file instead of a blank page, copy the [starter](../templates/AGENTS-starter.md).
+
 Two tests keep it short. If the agent could read the answer from the code or `git log`, leave it out. If a rule's
 reasoning runs long, keep one line in the file and the reasoning in a rationale file beside it.
 
@@ -72,6 +74,23 @@ The file steers every later session, so an agent that edits it steers itself. Ma
 files or the agent's settings without my approval" a rule, and have the agent show the exact edit and wait. Add an
 ask rule to the settings for these files too, but keep the written rule: an ask rule covers the agent's file tools
 and not every shell command, so a plain `cp` onto the file still does not prompt.
+
+In Claude Code's `settings.json`, these rules make it ask before its file-editing tools touch those files. An `ask` rule
+makes Claude Code ask you before the matching action; Claude Code's
+[permissions documentation](https://code.claude.com/docs/en/permissions) covers the rule syntax.
+
+```json
+{
+  "permissions": {
+    "ask": [
+      "Edit(//**/CLAUDE.md)",
+      "Edit(//**/AGENTS.md)",
+      "Edit(//**/.claude/settings.json)",
+      "Edit(//**/.claude/settings.local.json)"
+    ]
+  }
+}
+```
 
 > What happened to me: an agent running in an auto-approve mode wrote under the agent's config folder without asking.
 > The folder was protected, but the mode approved the edit on its own. A project's instructions file had no
