@@ -1,15 +1,22 @@
-# Chat skills: save a chat app conversation, file it in a private repo, continue it elsewhere
+# Chat skills: save a long chat and continue it in a new one
 
 **For the ChatGPT and claude.ai chat apps only. Upload these skills to those apps; never copy them into
 `~/.claude/skills/` or Codex.**
 
-Two skills for the **ChatGPT and claude.ai chat apps**, and one script for your Mac. Together they save a chat (its
-messages, uploaded files, generated images, canvases and artifacts) into a verified archive, keep that archive in a
-private GitHub repo as readable files, and let a new chat in another account carry on from it.
+Two skills for the **ChatGPT and claude.ai chat apps** that save a long chat (its messages, uploaded files, generated
+images, canvases and artifacts) into a verified archive and let a new chat, in any account, carry on from it. An
+optional Mac script goes further: it keeps each archive in a private GitHub repo as readable files.
 
 **Who it is for.** Anyone who keeps real work in ChatGPT or claude.ai chats and wants a copy that does not depend on
-one account, one app or one export button: for moving a project between accounts, keeping a record, or picking up
-a long chat in a fresh one.
+one account, one app or one export button: for picking up a long chat in a fresh one, moving a project between
+accounts, or keeping a record.
+
+**Which plans can do what.** Plan facts are from the providers' pages, checked on 2026-11-25 (they change, so check
+them before relying on them):
+
+- claude.ai: save and continue on any plan, with code execution turned on.
+- ChatGPT: skills are listed for Business, Enterprise, Healthcare and Edu only. On any other plan, such as Free, you
+  can continue from an archive but cannot save one.
 
 **Install in three steps** (details in [Install the skills](#install-the-skills)):
 
@@ -17,14 +24,18 @@ a long chat in a fresh one.
    `dist/chat-restore.zip`.
 2. In each chat app, upload the ZIPs as skills (the table in [Install the skills](#install-the-skills) names the
    menu and the plans).
-3. In a chat, send "Save this chat". Then follow [Before the first filing](#before-the-first-filing) to set up the
-   Mac script.
+3. In a chat, send "Save this chat". Download the ZIP it builds. To continue, start a new chat: on claude.ai attach
+   the ZIP and send "Restore this chat"; on ChatGPT without skills attach it and send "Read START-HERE.md in the
+   attached archive and follow it." (see [Continue it in another account](#continue-it-in-another-account)).
+
+Optional: to file the ZIPs in a private GitHub repo, set up the Mac script with
+[Before the first filing](#before-the-first-filing).
 
 | Piece | Runs in | Does |
 | --- | --- | --- |
 | [chat-save](chat-save/SKILL.md) | a ChatGPT or claude.ai chat | Copies the chat it is in, the files it can reach and a continuation brief, then builds and checks a ZIP with its own [pack.py](chat-save/scripts/pack.py) |
-| [file_chat.py](file_chat.py) | your Mac | Files every ZIP in your inbox folder (or one ZIP): verifies it, adds any files you downloaded by hand, confirms the repo is private, commits, pushes, opens a pull request, and re-reads the save from GitHub |
 | [chat-restore](chat-restore/SKILL.md) | a new ChatGPT or claude.ai chat | Checks a saved archive with its own [verify.py](chat-restore/scripts/verify.py), reads it, confirms with you, and continues |
+| [file_chat.py](file_chat.py) (optional) | your Mac | Files every ZIP in your inbox folder (or one ZIP): verifies it, adds any files you downloaded by hand, confirms the repo is private, commits, pushes, opens a pull request, and re-reads the save from GitHub |
 
 These skills are **not for Claude Code or Codex**. A coding agent's session is already a file on your disk, so
 re-typing it from inside the agent would only make a lossy copy of a record you already hold exactly. Nothing here
@@ -239,10 +250,14 @@ Figure 3 — chat to pull requests (expected)
 
 ```bash
 mkdir -p ~/chat-backups/inbox
-python3 file_chat.py --inbox            # the default inbox, ~/chat-backups/inbox
-python3 file_chat.py --inbox ~/more/inbox  # another inbox; its filed folder is ~/more/filed
-python3 file_chat.py --inbox --dry-run  # check everything; write, move and push nothing
+python3 file_chat.py --inbox
 ```
+
+| Command | What it does |
+| --- | --- |
+| `python3 file_chat.py --inbox` | files the default inbox, `~/chat-backups/inbox` |
+| `python3 file_chat.py --inbox ~/more/inbox` | files another inbox; its filed folder is `~/more/filed` |
+| `python3 file_chat.py --inbox --dry-run` | checks everything; writes, moves and pushes nothing |
 
 - Run it from the folder that holds `file_chat.py`, or give the path to it.
 - The inbox must exist: the script never creates it. It must be a folder named `inbox`, and its parent must not be
@@ -541,12 +556,12 @@ ran.
 
 From this folder, with the standard library only:
 
-```bash
-python3 -I tests/test_archive.py      # pack.py and verify.py: 45 cases, a few seconds
-python3 -I tests/test_file_chat.py    # file_chat.py end to end: 31 cases, under a minute
-python3 -I tests/test_inbox.py        # file_chat.py --inbox end to end: 47 cases, about a minute
-python3 -I tests/test_packaging.py    # the upload ZIPs and the skill texts: 7 cases
-```
+| Command | What it tests |
+| --- | --- |
+| `python3 -I tests/test_archive.py` | `pack.py` and `verify.py`: 45 cases, a few seconds |
+| `python3 -I tests/test_file_chat.py` | `file_chat.py` end to end: 31 cases, under a minute |
+| `python3 -I tests/test_inbox.py` | `file_chat.py --inbox` end to end: 47 cases, about a minute |
+| `python3 -I tests/test_packaging.py` | the upload ZIPs and the skill texts: 7 cases |
 
 - **Archive tests** build the [synthetic chat](examples/synthetic-chat/) and break the result in every way the
   checks claim to catch:
