@@ -791,10 +791,11 @@ parked items), and it says why. Every default is a line in the charter you can c
 ```
 
 **Your own work and other sessions.** Before picking an item the loop lists the repo's worktrees, branches and open
-PRs; if you or another session have changes in the same files it takes a different item or queues this one. Your
-word wins at once: "I'm taking R4" releases the item (it pushes what it has, records where it stopped and leaves
-the branch). A project's heavy-work lock is honoured. There is no active-hours window: it works whenever its
-session is open and idle, and the posture rules keep it quiet while you type.
+PRs; if you or another session have changes in the same files it takes a different item or queues this one. Your word
+wins at once: "I'm taking R4" releases the item (it pushes what it has, records where it stopped and leaves the
+branch). A project's heavy-work lock (a lock your other jobs take before heavy work, if you use one) is honoured. There
+is no active-hours window: it works whenever its session is open and idle, and the posture rules keep it quiet while
+you type.
 
 **Models.** The project's own model rule where it has one; otherwise the cheaper model for builders and reviewers
 and one strong verdict per item.

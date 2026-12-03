@@ -3,10 +3,11 @@
 > A design review that runs before you build: independent reviewers, every blocker reproduced by a verifier,
 > and a decision with a checklist you re-run, not a long list of AI comments.
 
-This page puts crossfire next to the tools people already use for AI review: where each one sits in the work, how
-each one is built, what they share, where crossfire differs, and where it is weaker. The examples come from real
-crossfire runs, described in [examples/](examples/README.md). The other tools are described from their own source
-or documentation, read at the commits named under [Sources](#sources).
+This page puts crossfire next to the tools people already use for AI review: where each one sits in the work, how each
+one is built, what they share, where crossfire differs, and where it is weaker. The examples come from real crossfire
+runs, described in [examples/](examples/README.md). The other tools are described from their own source or
+documentation, read at the commits named under [Sources](#sources) (added on 2026-11-20); Claude Code's built-in
+`/code-review` was checked against its docs on 2026-12-02.
 
 ## Table of contents
 
@@ -177,6 +178,14 @@ A `/code-review` command for pull requests:
   linked to code.
 - **Differs:** it reviews a diff after the code is written, and ends in comments, not a decision or a loop.
 
+### Claude Code's built-in `/code-review`
+
+A bundled skill, so nothing to install. It reviews the current diff, or a pull request number, branch or path you
+pass, for correctness bugs. You pick an effort level from `low` to `max`; `--fix` applies the findings, `--comment`
+posts them on the pull request, and `ultra` runs a multi-agent review in the cloud (checked against Claude Code's
+commands reference on 2026-12-02). Like the plugin above, it reviews code after it exists, so it pairs with crossfire,
+which reviews a plan or decision before you build, and does not replace it.
+
 ### Anthropic's pr-review-toolkit
 
 Six specialist agents for pull requests, used one at a time or together: code comments, tests, silent failures, type
@@ -275,8 +284,8 @@ Each figure is one sample per case, not an average.
   several families.
 - **Cost and time.** $3–17 and 8–33 minutes a run in the recorded examples, 86–97% of it on Opus (86%, 96% and 95% in the
   published records; the rest is from the run files, which are not published). A one-agent review is expected to cost much less, though that was not measured here.
-- **Not for line-level code review.** Once code exists, a diff reviewer such as Anthropic's code-review plugin is the
-  right tool.
+- **Not for line-level code review.** Once code exists, a diff reviewer such as Anthropic's code-review plugin or Claude
+  Code's built-in `/code-review` is the right tool.
 - **Thin evidence so far.** Three made-up cases and a self-review, one sample per case, all on earlier versions of
   the skill.
 - **Claude Code only.** It runs as a Claude Code skill, installed as a plugin or copied.
@@ -303,6 +312,9 @@ Anyone who lets Claude, or another agent, write plans, and wants that plan check
 clearest use is to run `/crossfire` on your agent's plan before it starts building.
 
 ## Sources
+
+Read on 2026-12-02: [Claude Code's commands reference](https://code.claude.com/docs/en/commands), for the
+built-in `/code-review`.
 
 Read at these commits:
 

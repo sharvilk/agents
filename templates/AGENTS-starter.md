@@ -2,8 +2,10 @@
 
 Copy this file to your project root as `AGENTS.md` (it is named `AGENTS-starter.md` here so that no agent mistakes it
 for instructions to itself), fill the blanks, delete what you do not want, and delete this paragraph. If your agent
-reads a different file name, such as `CLAUDE.md`, keep one real file and make the other a link to it. The method is
-in [Instructing your coding agents](https://github.com/sharvilk/agents/blob/main/guides/instructing-coding-agents.md):
+reads a different file name, keep one real file and point the other at it. Claude Code (v2.1.277 or later) reads
+`AGENTS.md` itself when the project has no `CLAUDE.md` or `CLAUDE.local.md`; if it has one, put the line `@AGENTS.md`
+in it. The method is in
+[Instructing your coding agents](https://github.com/sharvilk/agents/blob/main/guides/instructing-coding-agents.md):
 write each rule as the rule, the reason and the trap, and keep the file to rules that cost you something when broken.
 
 ## What this project is

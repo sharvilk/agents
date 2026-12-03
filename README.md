@@ -5,7 +5,27 @@ copy. It also has guides to ways of working with agents, an instructions-file st
 Each skill's own README is its front page.
 
 Everything here is meant to be useful to you, not only to me: each skill, guide, template and prompt works without my
-setup, or says plainly what it needs. If something falls short of that, [an issue](CONTRIBUTING.md) saying so helps.
+setup, or says plainly what it needs. If something falls short of that,
+[an issue](https://github.com/sharvilk/agents/issues) saying so helps; see [CONTRIBUTING.md](CONTRIBUTING.md) for
+what to include.
+
+## Start here
+
+In Claude Code, add the marketplace once, then install the skill you want:
+
+```
+/plugin marketplace add sharvilk/agents
+/plugin install todo-sync@agents
+```
+
+Swap `todo-sync` for any Claude Code skill in the tables below (the chat apps' skills are uploaded to those apps
+instead). Installing `checkpoint`, `away-loop` or `on-loop` also installs `todo-sync`, which they need. Start a new
+session afterwards so the skill is loaded. A skill runs with your permissions, so read it before you install it: each
+skill's README says what it reads, writes and runs.
+
+You need Claude Code (the install was tested on 2.1.331), git, and Python 3.8 or later for the helper scripts (the
+`todo-sync` and `checkpoint` READMEs state that minimum). It was tested on macOS. Copying a skill without the plugin
+system, updating and removing are covered under [Use with Claude Code](#use-with-claude-code).
 
 ## Skills
 
@@ -21,7 +41,7 @@ of project, not only in code.
 | [`todo-sync`](skills/todo-sync/README.md) | Keeps each session's todo list complete in its own file, and rebuilds it from the transcript when it goes missing. |
 | [`checkpoint`](skills/checkpoint/README.md) | Brings a session to a safe stopping point before a restart, records where it stands, and resumes from that record. |
 | [`away-loop`](skills/away-loop/README.md) | Keeps a session working, visibly, while you are away for hours, and gives one summary when you return. |
-| [`on-loop`](skills/on-loop/README.md) | Keeps a session working a project's roadmap while you come and go, and logs each decision it makes for you to keep, change or veto. |
+| [`on-loop`](skills/on-loop/README.md) | Keeps a session working a project's roadmap while you come and go, and logs each decision it makes for you to keep, change or veto. New: its parts were probed, but no full run is reported yet. |
 
 **away-loop or on-loop?** away-loop is for hours away on a plan you approved, and stops at your first message back.
 on-loop works a roadmap while you come and go, and logs each decision for you to keep, change or veto. Each README
@@ -46,11 +66,11 @@ What users see and do, and whether the push to do it is honest.
 ### Skills for the chat apps
 
 Not Claude Code skills: these are uploaded as ZIPs to the ChatGPT and claude.ai chat apps, and are not installed
-with the plugin system below.
+with the plugin system.
 
 | Skill | What it does |
 | --- | --- |
-| [`chat-apps`](skills/chat-apps/README.md) | Save a long ChatGPT or claude.ai chat as a ZIP and continue it in a new one. claude.ai: any plan, with code execution on. ChatGPT: saving needs Business, Enterprise, Healthcare or Edu (checked on 2026-11-25); other plans can continue from a ZIP. Mac filing in a private GitHub repo is optional. |
+| [`chat-apps`](skills/chat-apps/README.md) | Save a long ChatGPT or claude.ai chat as a ZIP and continue it in a new one. claude.ai: any plan, with code execution on. ChatGPT: saving needs Business, Enterprise, Healthcare or Edu (re-checked on 2026-12-02); other plans can continue from a ZIP. Mac filing in a private GitHub repo is optional. |
 
 ## Guides
 
@@ -80,18 +100,7 @@ that covers them.
 
 ## Use with Claude Code
 
-Each skill installs as a Claude Code plugin. Add the marketplace once, then install what you want:
-
-```
-/plugin marketplace add sharvilk/agents
-/plugin install todo-sync@agents
-```
-
-Swap `todo-sync` for any Claude Code skill in the tables (the chat apps' skills are uploaded to those apps instead). Installing `checkpoint`, `away-loop` or `on-loop` also installs
-`todo-sync`, which they need. Start a new session afterwards so the skill is loaded.
-
-A skill runs with your permissions, so read it before you install it. Each skill's README says what it reads,
-writes and runs.
+Each skill installs as a Claude Code plugin; the two commands are under [Start here](#start-here).
 
 **Without the plugin system**, copy the skill's folder, `skills/<name>/`, to `~/.claude/skills/<name>/` (or to
 `$CLAUDE_CONFIG_DIR/skills/<name>/` if you set that variable). The exception is `skills/chat-apps/`: its skills are

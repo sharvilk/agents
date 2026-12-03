@@ -59,6 +59,14 @@ todo-sync makes the list a commitment. It lives in a file outside the conversati
 it. Every rewrite copies the open items first and diffs against the old list before saving. When the list is lost
 anyway, the transcript still holds every edit the session made to it.
 
+Claude Code has its own task tools (`TaskCreate`, `TaskGet`, `TaskUpdate`, `TaskList` and `TodoWrite`). Its tools
+reference says they are "available by default only on Opus 4.7, Sonnet 4.6, Haiku 4.5, and earlier models", and that
+`TodoWrite` is disabled by default in favour of the other four. The lists those tools write go to `tasks/` in the
+`.claude` folder, one directory per list, and Claude Code deletes them with old transcripts once they are older than
+`cleanupPeriodDays` (30 days by default). todo-sync adds what they do not promise: one Markdown file per session,
+outside `tasks/`, with the open items copied first on every rewrite and a rebuild from the transcript when it is lost.
+Where the session has those tools, the file stays the working list and the tools are only a view of it.
+
 ## How it works
 
 ```

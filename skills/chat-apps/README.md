@@ -11,8 +11,8 @@ optional Mac script goes further: it keeps each archive in a private GitHub repo
 one account, one app or one export button: for picking up a long chat in a fresh one, moving a project between
 accounts, or keeping a record.
 
-**Which plans can do what.** Plan facts are from the providers' pages, checked on 2026-11-25 (they change, so check
-them before relying on them):
+**Which plans can do what.** Plan facts are from the providers' pages, checked on 2026-11-25, except ChatGPT's plan
+list and its upload menu, re-checked on 2026-12-02 (they change, so check them before relying on them):
 
 - claude.ai: save and continue on any plan, with code execution turned on.
 - ChatGPT: skills are listed for Business, Enterprise, Healthcare and Edu only. On any other plan, such as Free, you
@@ -152,14 +152,15 @@ Each ZIP holds one folder named like its skill (claude.ai requires that) with `S
 
 | Where | Install | Then |
 | --- | --- | --- |
-| ChatGPT, Business, Enterprise, Healthcare or Edu (where you save) | Plugins in the sidebar → Skills → Create → Upload from your computer → `chat-save.zip`. OpenAI's help page does not say whether it takes a ZIP or a folder; the first install settles it. Skills there are "subject to workspace settings" | In the chat, type `@`, pick chat-save, send "Save this chat" |
+| ChatGPT, Business, Enterprise, Healthcare or Edu (where you save) | Plugins in the sidebar → Skills tab → Add → Upload from your computer → `chat-save.zip`. OpenAI's help page does not say whether it takes a ZIP or a folder; the first install settles it. Skills there are "subject to workspace settings" | In the chat, type `@`, pick chat-save, send "Save this chat" |
 | claude.ai, any plan (where you save) | Customize → Skills → + → Create skill → Upload a skill → `chat-save.zip`. It needs code execution turned on: in Settings → Capabilities on Free, Pro, Max and Ultra; on Team and Enterprise an owner turns it on in Organization settings → Plugins & skills (it is on by default on Team). A Team or Enterprise owner can turn off user-created skills; if they have, the skill can't be added there | Send "Save this chat" |
 | claude.ai, any plan including Free (where you continue) | Same path → `chat-restore.zip` | Attach the archive, send "Restore this chat" |
 | ChatGPT without skills, such as Free (where you continue) | Nothing: OpenAI's help page lists skills for eligible Business, Enterprise, Healthcare and Edu users, and no other plan | Attach the archive and send the line from its `START-HERE.md` |
 | Claude Code, Codex | **Never** | — |
 
-Plan facts are from the providers' own pages, checked on 2026-11-25 (they change, so check them before relying on
-them): [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt),
+Plan facts are from the providers' own pages, checked on 2026-11-25, except ChatGPT's plan list and its upload menu,
+re-checked on 2026-12-02 (they change, so check them before relying on them):
+[Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt),
 [OpenAI's build-skills page](https://learn.chatgpt.com/docs/build-skills),
 [Using skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude),
 [GitHub in ChatGPT](https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt),

@@ -14,9 +14,34 @@ rejected and why. You use it as a verb: **"sniff this paywall"**.
 | **Cost** | $0.29 to $0.40 per run on Sonnet, 45 to 64 seconds, with the checker (measured) |
 | **Runs** | only when you type `/sniff` (`disable-model-invocation: true`). It never starts by itself. |
 
+## Install
+
+As a plugin, from the `agents` marketplace:
+
+```
+/plugin marketplace add sharvilk/agents
+/plugin install sniff@agents
+```
+
+sniff needs no other skill, and the plugin brings its checker agent (named `sniff:sniff-checker`). Start a new session
+afterwards so the skill is loaded.
+
+Without the plugin system, copy from the skill's folder (`skills/sniff/` in the `agents` repo) into your config folder
+(`~/.claude`, or `$CLAUDE_CONFIG_DIR` if you set it). Run these from the folder that holds `skills/`:
+
+```bash
+mkdir -p ~/.claude/skills/sniff ~/.claude/agents
+cp -R skills/sniff/SKILL.md skills/sniff/README.md skills/sniff/references ~/.claude/skills/sniff/
+cp skills/sniff/agents/sniff-checker.md ~/.claude/agents/
+```
+
+Check it: type `/sniff` with nothing after it in a new session. It should reply with one line asking what to sniff,
+and read nothing. Because it never starts by itself, asking "review my pricing page" will not start it; that is by
+design.
+
 ## Contents
 
-- [Why it's called sniff](#why-its-called-sniff)
+- [Install](#install)
 - [What you'd use it for](#what-youd-use-it-for)
 - [How to use it](#how-to-use-it)
 - [A worked example](#a-worked-example)
@@ -29,27 +54,10 @@ rejected and why. You use it as a verb: **"sniff this paywall"**.
 - [How it differs from crossfire](#how-it-differs-from-crossfire)
 - [Cost](#cost)
 - [Files](#files)
-- [Install](#install)
 - [How it is tested](#how-it-is-tested)
 - [With and without sniff](#with-and-without-sniff)
 - [Sources](#sources)
-
-## Why it's called sniff
-
-**It works as a verb.** You "crossfire this plan"; you "sniff this paywall".
-
-**It says what the skill does.** You sniff something to find out whether it's off before you serve it. sniff
-notices what will put people off (friction, confusion, a weak reason to act). It also notices what isn't quite
-honest (a fake timer, a pre-ticked extra, an invented number). The honesty half is what sets it apart, and the word
-carries it, as in "does it pass the sniff test?".
-
-**It is simple:** one syllable, and the author's own suggestion. The one catch is that engineers know "sniffing" from
-network tools (a packet sniffer); in "sniff this paywall" the meaning is obvious.
-
-The names considered on the way included fieldbook, productbook, product-lens, user-lens, playtest and sniff-test.
-fieldbook and productbook went when the idea of a "book" was dropped. product-lens and user-lens don't work as a verb
-("user-lens this paywall"). Others sounded like manipulation (nudgebook, sway) or clashed with a well-known tool
-(testkitchen). "playtest" and "sniff-test" were close; the simpler "sniff" won.
+- [Why it's called sniff](#why-its-called-sniff)
 
 ## What you'd use it for
 
@@ -309,7 +317,7 @@ In one line: **crossfire judges the plan; sniff shapes what users see.**
 | What it knows | engineering lenses: security, data, scale, operations and others | about 70 behavioural principles, graded by evidence |
 | What you get | a decision: PASS, REVISE, STOP, ESCALATE or INCOMPLETE | the top 5 fixes and the rejected tactics, or a finished design with its reasons |
 | Memory | re-checks its conditions by id in the next round | none; a run is saved only when you ask |
-| Cost per run | $3 to $17 (measured, crossfire's example runs) | $0.26 to $0.37 on Sonnet (measured, the evals) |
+| Cost per run | $3 to $17 (measured, crossfire's example runs) | $0.29 to $0.40 on Sonnet (measured, the evals) |
 
 They fit together: crossfire on a feature's plan, sniff on the screens and messages that feature puts in front of
 people.
@@ -319,6 +327,9 @@ people.
 Measured on 2026-11-25, Sonnet, checker on: **$0.29 to $0.40 per run**, and **45 to 64 seconds**. A bare `/sniff`, or a visual-only request it declines,
 costs $0.04 to $0.05. The whole eval suite costs about $2.50. A run reads 2 to 4 library files of about 15 KB each (the eight
 files are about 115 KB together), plus the honesty reference; the checker then searches the library again.
+
+Those figures are at API list price on Sonnet. An Opus session costs more (not measured). On a subscription plan a
+run counts against the plan's usage limits instead of costing a figure.
 
 ## Files
 
@@ -341,31 +352,6 @@ sniff/
 
 A run needs only `SKILL.md`, `references/` and the checker agent; `README.md` is documentation. The scripts
 and evals are for checking the skill, and a run never loads them.
-
-## Install
-
-As a plugin, from the `agents` marketplace:
-
-```
-/plugin marketplace add sharvilk/agents
-/plugin install sniff@agents
-```
-
-sniff needs no other skill, and the plugin brings its checker agent (named `sniff:sniff-checker`). Start a new session
-afterwards so the skill is loaded.
-
-Without the plugin system, copy from the skill's folder (`skills/sniff/` in the `agents` repo) into your config folder
-(`~/.claude`, or `$CLAUDE_CONFIG_DIR` if you set it). Run these from the folder that holds `skills/`:
-
-```bash
-mkdir -p ~/.claude/skills/sniff ~/.claude/agents
-cp -R skills/sniff/SKILL.md skills/sniff/README.md skills/sniff/references ~/.claude/skills/sniff/
-cp skills/sniff/agents/sniff-checker.md ~/.claude/agents/
-```
-
-Check it: type `/sniff` with nothing after it in a new session. It should reply with one line asking what to sniff,
-and read nothing. Because it never starts by itself, asking "review my pricing page" will not start it; that is by
-design.
 
 ## How it is tested
 
@@ -453,3 +439,20 @@ arXiv) or Crossref. Every source in the library is looked up by DOI at the build
   [10.1126/science.1091721](https://doi.org/10.1126/science.1091721): the example entry's source.
 - Huber, Payne & Puto, "Let's Be Honest About the Attraction Effect", *Journal of Marketing Research* 51(4), 2014:
   the reply to Frederick, Lee & Baskin.
+
+## Why it's called sniff
+
+**It works as a verb.** You "crossfire this plan"; you "sniff this paywall".
+
+**It says what the skill does.** You sniff something to find out whether it's off before you serve it. sniff
+notices what will put people off (friction, confusion, a weak reason to act). It also notices what isn't quite
+honest (a fake timer, a pre-ticked extra, an invented number). The honesty half is what sets it apart, and the word
+carries it, as in "does it pass the sniff test?".
+
+**It is simple:** one syllable, and the author's own suggestion. The one catch is that engineers know "sniffing" from
+network tools (a packet sniffer); in "sniff this paywall" the meaning is obvious.
+
+The names considered on the way included fieldbook, productbook, product-lens, user-lens, playtest and sniff-test.
+fieldbook and productbook went when the idea of a "book" was dropped. product-lens and user-lens don't work as a verb
+("user-lens this paywall"). Others sounded like manipulation (nudgebook, sway) or clashed with a well-known tool
+(testkitchen). "playtest" and "sniff-test" were close; the simpler "sniff" won.

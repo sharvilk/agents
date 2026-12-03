@@ -36,9 +36,12 @@ If you cannot write a clear brief, you do not understand the task well enough to
 you delegated: wait for the result.
 
 The cost has three parts: how many run, how much each reads, and which model each runs on. Context is the largest.
-Every call re-reads the agent's whole context. On the price list at the time of one measurement, a cached read cost
-the same on a cheap model as on the strongest, so a brief that grows a huge context cost more than any model swap
-saved. Give one builder one phase, and split a brief that would need more than about 200,000 tokens.
+Every call re-reads the agent's whole context. On the price list at the time of one measurement, a cached read cost the
+same on a cheap model as on the strongest, so a brief that grows a huge context cost more than any model swap saved.
+Prices change: on the list of 2026-12-02, a cheaper model's cached read can cost half as much ($0.10 per million tokens
+on Sonnet 5.5 against $0.20 on Opus 5.5, per [pricing](https://platform.claude.com/docs/en/about-claude/pricing)), so
+the swap saves more than it did, but the size of the context still sets the bill. Give one builder one phase, and split
+a brief that would need more than about 200,000 tokens.
 
 ## 2. Write the brief: it is the agent's only context
 
@@ -88,9 +91,9 @@ Pass it every time.
 | Pure listing and counting | The smallest |
 
 The reasoning is cost. In a week of one person's agent transcripts, strongest-model subagents were a large share of
-spend, yet pricing the same tokens at the cheaper tier's rate would have saved only a modest part, because most of
-the cost was cache reads, which on that price list cost the same on both. The saving came from two rules together:
-the cheaper tier does the work, and a brief stays small.
+spend, yet pricing the same tokens at the cheaper tier's rate would have saved only a modest part, because most of the
+cost was cache reads, which on that price list cost the same on both (on the 2026-12-02 list they can differ by half, as
+section 1 notes). The saving came from two rules together: the cheaper tier does the work, and a brief stays small.
 
 A verdict is worth the strongest model because it is one decision made on little text. A hundred finder runs are not.
 

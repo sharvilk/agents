@@ -62,11 +62,15 @@ mentioned, and says the narrow alternative.
 | Scope | Where it lives | What goes there |
 | --- | --- | --- |
 | Global | Your user-level file, read in every project | You and your machine: ceiling, secrets, shell, reports |
-| Project | `AGENTS.md` in the repo, `CLAUDE.md` a link to it | This codebase: commands, invariants, review |
+| Project | `AGENTS.md` in the repo, one file for every tool (if you also keep a `CLAUDE.md`, it imports this one) | This codebase: commands, invariants, review |
 
 A rule written in both places drifts, and the two copies then disagree. Put a rule in the widest scope where it is
 true. Keep the project file self-contained: teammates and agents on other machines read it and have never seen your
-global file. If two tools want different file names, keep one real file and make the other a link to it.
+global file. If two tools want different file names, keep one real file and point the other at it. Claude Code
+(v2.1.277 or later) reads `AGENTS.md` itself when the project has no `CLAUDE.md` or `CLAUDE.local.md`; when both exist
+it reads only the `CLAUDE.md` files, so put the line `@AGENTS.md` in your `CLAUDE.md`. A symlink also works if you need
+no Claude-specific content, but a clone on Windows checks a committed symlink out as a one-line text file unless
+`core.symlinks` is enabled.
 
 ## 4. Change the file only with approval
 
