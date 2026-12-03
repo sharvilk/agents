@@ -47,7 +47,7 @@ affected item, queue a class C entry naming the row and what was found, and carr
 
 **The user's own work wins at once.** Before picking, list the repo's worktrees, branches and open PRs; if the user or
 another session has changes in the same files, take a different item or queue this one. A project's heavy-work lock
-is honoured.
+(a lock the user's other jobs take before heavy work, if they use one) is honoured.
 
 ## Holding for load
 

@@ -58,12 +58,12 @@ Write every time with `date +%Y-%m-%dT%H:%M%z`, so a later tick can compare it w
      items that need many installs.
    - **Decisions made while away:** empty for now. Each entry gets the time, the decision and the reason.
    - **Waiting for you:** empty for now. It holds every item that needs the user.
-2. **Check that scheduling exists, before the user leaves.** If `CronCreate` is not in the tool list, or the call
-   in step 4 is refused (the scheduler can be turned off with `CLAUDE_CODE_DISABLE_CRON=1`), say so plainly: this
-   session cannot wake itself, so nothing will run while the user is away. Never pretend the loop is armed. Offer
-   what is possible: work until the current step is done, then stop with a summary. Do not continue with steps 3
-   to 5 as if a wake-up existed. A task already in `CronList` is not evidence that the scheduler works: arm the
-   loop only when `CronCreate` has succeeded.
+2. **Check that scheduling exists, before the user leaves.** If `CronCreate` is not in the tool list, search for it
+   with ToolSearch first (it can be a deferred tool). If it is still missing, or the call in step 4 is refused (the
+   scheduler can be turned off with `CLAUDE_CODE_DISABLE_CRON=1`), say so plainly: this session cannot wake itself, so
+   nothing will run while the user is away. Never pretend the loop is armed. Offer what is possible: work until the
+   current step is done, then stop with a summary. Do not continue with steps 3 to 5 as if a wake-up existed. A task
+   already in `CronList` is not evidence that the scheduler works: arm the loop only when `CronCreate` has succeeded.
 3. **Check the existing wake-ups** (`CronList`; a session holds up to 50 tasks). If an away-loop job (prompt
    starting "Away-loop") already exists for this session's plan, adopt it: record its id and creation time, and
    do not create another. If it belongs to a plan already marked consumed, delete it. Pick minutes that no other
@@ -80,7 +80,9 @@ Write every time with `date +%Y-%m-%dT%H:%M%z`, so a later tick can compare it w
    - when the summary comes, and when the full reports come (about every 2 hours, and at each milestone);
    - that the loop stops on their first message;
    - that ticks fire only while Claude Code is running and idle: while the machine sleeps or the app is closed,
-     Claude Code is not running, so nothing fires until it runs again.
+     Claude Code is not running, so nothing fires until it runs again;
+   - that a permission prompt stops the loop until the user answers it, so before leaving they should allow what the
+     plan needs (allow rules, or a permission mode that does not ask), or nothing runs past the first prompt.
 
 The tick prompt, stored with the wake-up. Its first words, "Away-loop tick", are how the agent tells a tick from
 the user's own first message; a message that starts with them is a tick, and anything else means the user is back:
@@ -115,16 +117,16 @@ it already stopped, do nothing.
    - If `CronCreate` fails (scheduler off, permission refused, a task limit), keep the old job. Write "wake-up
      ends when the old job expires (7 or 30 days after <old creation>, by version); could not re-arm" in the status table and in "Waiting for you". Never claim
      the loop continues past that time.
-1. **Hold heavy work while the machine is loaded.** The load line is the 5-minute load average against about 70%
-   of the machine's cores, rounded and shown as a number (7 on a 10-core machine). Read the load, free disk and
-   memory pressure together, on their own, with the result seen before any builder, install or other heavy step
-   starts. Over the line, or with memory pressure reported, or while another job holds the project's heavy-work lock
-   (if it has one), the tick does bookkeeping only (no builder, build, test run or install), and a running job
-   finishes. Keep `held: <n>` in the Away plan header: add 1 for each tick held, reset it to 0 when the load
-   clears. At `held: 4`, say so once: the load, the line and the options (wait, stop other work, raise the line);
-   then one "held" line per tick until it clears. Never go silent. Installs also wait while free disk is under 5
-   GiB, or the project's own floor. A project's own written rules on heavy work win; otherwise only the user's
-   words change the line.
+1. **Hold heavy work while the machine is loaded.** The load line is the 5-minute load average against about 70% of the
+   machine's cores, rounded and shown as a number (7 on a 10-core machine). Read the load, free disk and memory
+   pressure together, on their own, with the result seen before any builder, install or other heavy step starts. Over
+   the line, or with memory pressure reported, or while another job holds the project's heavy-work lock (a lock the
+   user's other heavy jobs take, if they use one), the tick does bookkeeping only (no builder, build, test run or
+   install), and a running job finishes. Keep `held: <n>` in the Away plan header: add 1 for each tick held, reset it
+   to 0 when the load clears. At `held: 4`, say so once: the load, the line and the options (wait, stop other work,
+   raise the line); then one "held" line per tick until it clears. Never go silent. Installs also wait while free disk
+   is under 5 GiB, or the project's own floor. A project's own written rules on heavy work win; otherwise only the
+   user's words change the line.
 2. **Act on what finished.** For each subagent that reported, take its next step: a fix round, or, by default, one
    final verdict per phase.
 3. **Check every PR this session opened:** CI state and new reviews. Each new comment gets a fix or a reasoned

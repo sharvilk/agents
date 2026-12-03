@@ -34,7 +34,7 @@ too.
  SURVIVES a restart (disk)                  LOST in a restart
  worktrees, commits, uncommitted edits      running subagents and their unreported progress
  notes, todo lists, session transcripts     background jobs: test runs, benches, watchers, servers
-                                            the session scratchpad (temporary, emptied at boot)
+                                            the session scratchpad (temporary; the OS can clear it, such as on restart)
 ```
 
 So the checkpoint does not save files. It saves **state that lives only in running things and in the session's memory**, and it

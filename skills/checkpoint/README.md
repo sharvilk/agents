@@ -53,7 +53,7 @@ is that procedure, written down, with a script for the parts that should never d
  ─────────────────────────────────           ────────────────────────────────────────────────
  worktrees, commits, uncommitted edits       running subagents, and whatever they had not reported
  todo lists, notes, session transcripts      background jobs: tests, benchmarks, watchers, servers
- the pushed branches and open PRs            the session scratchpad (temporary, emptied at boot)
+ the pushed branches and open PRs            the session scratchpad (temporary; the OS can clear it, such as on restart)
 ```
 
 So the checkpoint does not copy files. It stops running work at a safe point, records the state that lived in it,

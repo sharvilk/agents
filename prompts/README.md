@@ -87,7 +87,8 @@ reviewer that misread the control flow.
 
 Six more prompts have a fuller home, where a skill runs it or a guide explains it:
 
-- Never nuke the todo list, and recover a compacted session: [todo-sync](../skills/todo-sync/README.md).
+- Never nuke the todo list: [todo-sync](../skills/todo-sync/README.md).
+- Recover a compacted session: [todo-sync](../skills/todo-sync/README.md).
 - Adversarial review: [crossfire](../skills/crossfire/README.md).
 - Write the gate, not the sweep: [writing gates](../guides/writing-gates.md).
 - Mark what you verified versus what you inferred:

@@ -195,8 +195,9 @@ sections.
 
 | What happens | What you see | What to do |
 | --- | --- | --- |
-| `CronCreate` is not in the tool list, or scheduling is turned off (`CLAUDE_CODE_DISABLE_CRON=1`) | before you leave: the session cannot wake itself, so nothing will run while you are away. It offers to work until the current step is done and then stop with a summary | enable scheduling and ask again, or accept the shorter run |
+| `CronCreate` is not in the tool list (after a ToolSearch for it), or scheduling is turned off (`CLAUDE_CODE_DISABLE_CRON=1`) | before you leave: the session cannot wake itself, so nothing will run while you are away. It offers to work until the current step is done and then stop with a summary | enable scheduling and ask again, or accept the shorter run |
 | The scheduling call is refused by a permission check | the same message. It never says a wake-up exists, and does not retry around it | allow the call, or accept the shorter run |
+| A permission prompt opens while you are away | nothing runs until you answer it | before leaving, allow what the plan needs (allow rules, or a permission mode that does not ask) |
 | The `todo-sync` skill is not available | before you leave: it says so, and keeps the plan in a file you name, or in the project's planning doc | install `todo-sync`, or name the file |
 | The wake-up is older than 6 days | on that tick, a new recurring job with the same prompt is created and recorded first, then the old one is deleted, then `CronList` confirms exactly one | nothing |
 | That re-arm fails (scheduler off, permission refused, a task limit) | the old job stays; the status table and "Waiting for you" say "wake-up ends when the old job expires (7 or 30 days after <old creation>, by version); could not re-arm" | allow scheduling and ask for a new loop before then |
@@ -220,17 +221,19 @@ sections.
   on.** It fires one last time and then deletes itself. The skill re-arms it on the first tick after day 6 (safe for
   both limits), creating the new job before deleting the old one. A loop is meant for hours, so this matters only
   for a long absence.
-- **It acts only within the session's own permissions.** It does not widen what you approved: merges you did not
-  name, deletes, production writes, settings and big decisions are queued for you.
-- **Heavy work is held while the machine is loaded.** The line is the 5-minute load average against about 70% of
-  the cores, shown as a number; a project's own written rules on heavy work win, otherwise only your words change it.
-  Load, free disk and memory pressure are read together before any builder or install starts. Over the line, under
-  memory pressure, or while the project's heavy-work lock is held, a tick does bookkeeping only; the `held: <n>`
-  counter in the plan header says so once at 4 and resets when the load clears. Installs also wait while free disk
-  is under 5 GiB. At most two install-heavy builders run at once, and every builder brief ends with the time budget
-  (about twice the step's normal run), "never start subagents" and the same four lines: commit only when the gate
-  passes, never disguise code to pass a check, stop every process you started, never print a secret or another
-  process's command line.
+- **It acts only within the session's own permissions.** It does not widen what you approved: merges you did not name,
+  deletes, production writes, settings and big decisions are queued for you. A permission prompt stops the loop until
+  you answer it, so before you leave, allow what the plan needs (allow rules, or a permission mode that does not ask);
+  otherwise nothing runs past the first prompt.
+- **Heavy work is held while the machine is loaded.** The line is the 5-minute load average against about 70% of the
+  cores, shown as a number; a project's own written rules on heavy work win, otherwise only your words change it. Load,
+  free disk and memory pressure are read together before any builder or install starts. Over the line, under memory
+  pressure, or while the project's heavy-work lock (a lock your other jobs take before heavy work, if you use one) is
+  held, a tick does bookkeeping only; the `held: <n>` counter in the plan header says so once at 4 and resets when the
+  load clears. Installs also wait while free disk is under 5 GiB. At most two install-heavy builders run at once, and
+  every builder brief ends with the time budget (about twice the step's normal run), "never start subagents" and the
+  same four lines: commit only when the gate passes, never disguise code to pass a check, stop every process you
+  started, never print a secret or another process's command line.
 - **It is a procedure, not a lock.** The agent follows it because the skill says so. Its rules (one final verdict
   per phase; what stays yours) are defaults that a project's own rules override.
 - **It needs the `todo-sync` skill** for the plan and the queue.

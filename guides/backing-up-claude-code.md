@@ -34,12 +34,22 @@ keeping and what is cache.
 | Transcripts: `projects/<project>/<session>.jsonl` | `plugins/`, `ide/` |
 | Memory: `projects/<project>/memory/` (a per-machine copy, rule 2) | `file-history/`, `backups/` (reasons below) |
 | Todo lists, if you keep them in the folder | `.claude.json` and any credential file |
-| `history.jsonl`: every prompt you typed (keep a copy) | |
+| `history.jsonl`: every prompt you typed (keep a copy) | `debug/`, `paste-cache/`, `image-cache/`, `usage-data/` |
+| | `stats-cache.json`, `remote-settings.json`, `policy-limits.json` |
+| | `uploads/`, `feedback-bundles/` |
 
 `file-history/` holds the checkpoints behind `/rewind`: copies of files Claude edited, which can include `.env`
 contents. `backups/` holds Claude Code's own rolling copies of the state file `.claude.json`, unredacted. Leave all
 of these out. `history.jsonl` is not cache: it holds every prompt you typed. Ignore it at its own path and copy it
 into a folder named for the machine, as you do with memory (rule 2).
+
+The extra leave-outs are logs and caches that Claude Code's own folder reference describes: `debug/` (debug logs),
+`paste-cache/` (large pastes), `image-cache/` (attached images, older versions), `usage-data/` (generated `/insights`
+reports), `stats-cache.json` (usage counts), and `remote-settings.json` and `policy-limits.json` (cached copies of your
+organization's settings). `uploads/` (files you attached from the web or mobile app) and `feedback-bundles/`
+(transcript archives written by `/feedback`) are usually copies of files and transcripts you already have
+elsewhere. The folder changes between versions, so check
+[the folder reference](https://code.claude.com/docs/en/claude-directory) on your version.
 
 On macOS, Claude Code keeps your login in the Keychain, which is why a leave-out list is safe there. A leave-out
 list is safe only when credentials are kept elsewhere. If your login is in the folder (a `.credentials.json`),
@@ -65,9 +75,10 @@ git -C ~/.claude init -b main
 git -C ~/.claude remote add origin git@github.com:YOU/claude-backup.git
 ```
 
-Create that remote as a **private** repository first (rule 4). Then write a `.gitignore` in the folder with the
-"leave out" column above. Anchor each pattern to the root, as `/history.jsonl`: an unanchored name matches at every
-level, including a copy you keep on purpose in a subfolder.
+Create that remote as a **private** repository first (rule 4). Then write a `.gitignore` in the folder with the "leave
+out" column above. Anchor named paths to the root, as `/history.jsonl`: an unanchored name matches at every level,
+including a copy you keep on purpose in a subfolder. Leave credential patterns (`.env`, `*.pem`, `.credentials.json`)
+unanchored, so they match in every subfolder, such as a `.env` inside a skill.
 
 Memory is real work, and the source of a conflict if you use more than one machine: each machine's `MEMORY.md` is
 one shared index file. Ignore `projects/*/memory/` in place. Instead, on each backup run copy it into a folder named
@@ -88,6 +99,11 @@ The second command lists every file the commit would hold; the third lists files
 anything shaped like a credential or a `.env`, or a file over 100 MB, add it to `.gitignore`, unstage
 with `git -C ~/.claude reset -q`, then stage and read again. Commit only a clean list. Fixing `.gitignore` after
 a commit leaves the file tracked, and one over-limit file, once committed, is rejected on every later push.
+
+Git commits two things as pointers, not files. A folder that is its own git repository, such as a cloned skill, is
+committed as a pointer to a commit, and a restore test shows it empty. A symlink is committed as the link itself: a
+restore on the same machine still opens the original files, so the test looks complete while the backup holds nothing
+behind the link. Back such a folder up at its own remote, and a symlink's target where it lives.
 
 Run one job a day from cron or your OS's scheduler. It commits everything and pushes, and it must do four things:
 
@@ -234,7 +250,8 @@ or they will go again.
 ## Checklist
 
 - [ ] Set `cleanupPeriodDays` to years, not the default 30 days.
-- [ ] Make the folder a git repo with a root-anchored `.gitignore` that leaves out caches and credentials.
+- [ ] Make the folder a git repo with a `.gitignore` that anchors named paths to the root and leaves credential
+      patterns unanchored.
 - [ ] Create the remote as private, and check that on every run.
 - [ ] Read the first commit's file list before the first push.
 - [ ] Schedule one daily job: lock, retry, a fixed `PATH`, a size guard and a loud failure.
