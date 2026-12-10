@@ -1,0 +1,68 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git *)",
+            "command": "python3",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/git-guard.py", "--plugin", "pr-review"],
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "if": "Bash(*/git *)",
+            "command": "python3",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/git-guard.py", "--plugin", "pr-review"],
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "if": "Bash(gh *)",
+            "command": "python3",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/git-guard.py", "--plugin", "pr-review"],
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "if": "Bash(*/gh *)",
+            "command": "python3",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/git-guard.py", "--plugin", "pr-review"],
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/agent-names.py", "--plugin", "pr-review"],
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python3",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/finder-check.py", "mark", "--plugin", "pr-review"],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/finder-check.py", "check", "--plugin", "pr-review"],
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

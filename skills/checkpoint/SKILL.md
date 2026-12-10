@@ -1,6 +1,6 @@
 ---
 name: checkpoint
-description: Bring the session's work to a safe stopping point and record exactly where it stands, so nothing is lost when the machine restarts, the app quits or the user steps away, then give a quick summary. Use when the user types /checkpoint or says "save progress", "checkpoint", "I'm going to restart", "before I restart", "before I quit", "stop everything safely", "is it safe to restart". Also use at the start of work after a checkpoint, when the user says "continue", "resume", "carry on", "keep going" or "I'm back", or opens a session after a restart: then resume the recorded work and keep working, not only summarise it.
+description: 'Bring the session''s work to a safe stopping point and record exactly where it stands, so nothing is lost when the machine restarts, the app quits or the user steps away, then give a quick summary. Use when the user types /checkpoint or says "save progress", "checkpoint", "I''m going to restart", "before I restart", "before I quit", "stop everything safely", "is it safe to restart". Also use at the start of work after a checkpoint, when the user says "continue", "resume", "carry on", "keep going" or "I''m back", or opens a session after a restart: then resume the recorded work and keep working, not only summarise it.'
 ---
 
 # Checkpoint

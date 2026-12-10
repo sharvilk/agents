@@ -54,6 +54,7 @@ Reviewing and building software: plans, pull requests and code.
 | Skill | What it does |
 | --- | --- |
 | [`crossfire`](skills/crossfire/README.md) | Reviews a plan, design doc, pull request or open decision before you build it, with independent read-only reviewers and a fixed gate. |
+| [`pr-review`](skills/pr-review/README.md) | Reviews a pull request, or a branch before one exists, the way a careful colleague would: traces each changed flow, checks callers outside the diff, has independent agents try to disprove every serious finding, and drafts a report with proof. It never posts on its own. Measured blind against Claude Code's built-in `/code-review`; how it compares with other reviewers is in its [COMPARISON.md](skills/pr-review/COMPARISON.md). |
 
 ### Product
 
@@ -107,7 +108,9 @@ Each skill installs as a Claude Code plugin; the two commands are under [Start h
 for the chat apps and are uploaded there, never copied into Claude Code. `checkpoint`, `away-loop` and `on-loop` need
 `todo-sync` copied too. `crossfire` also uses its two agent files, copied from `skills/crossfire/agents/` to
 `~/.claude/agents/`: they are recommended, because they make its reviewers read-only. `sniff` uses its checker agent
-the same way, copied from `skills/sniff/agents/` to `~/.claude/agents/`.
+the same way, copied from `skills/sniff/agents/` to `~/.claude/agents/`. `pr-review` needs its three agent files
+copied from `skills/pr-review/agents/` to `~/.claude/agents/`, and one line of its `SKILL.md` changed for a copied
+install: its README's [Install](skills/pr-review/README.md#install) says which.
 
 **To update**, open `/plugin`, go to Installed and choose "Update now", or run `claude plugin update <name>@agents`
 in a shell. Auto-update is off by default for a third-party marketplace; turn it on from `/plugin` under
@@ -119,10 +122,10 @@ no installed plugin needs any more ([plugin dependencies](https://code.claude.co
 
 ## Use with other agents
 
-The skills are written for Claude Code and use its features: scheduled jobs in `away-loop` and `on-loop`,
-subagents and agent files in `crossfire` and `sniff`, and the variables that give the session id and the skill's
-own folder (`${CLAUDE_SESSION_ID}`, `${CLAUDE_SKILL_DIR}`) in `todo-sync` and `checkpoint`. The instructions are plain
-Markdown that another agent can read, but those parts need that agent's own equivalents.
+The skills are written for Claude Code and use its features: scheduled jobs in `away-loop` and `on-loop`, subagents
+and agent files in `crossfire`, `sniff` and `pr-review`, hooks in `pr-review`, and the variables that give the session
+id and the skill's own folder (`${CLAUDE_SESSION_ID}`, `${CLAUDE_SKILL_DIR}`) in `todo-sync` and `checkpoint`. The
+instructions are plain Markdown that another agent can read, but those parts need that agent's own equivalents.
 
 ## Layout
 
@@ -134,6 +137,7 @@ Markdown that another agent can read, but those parts need that agent's own equi
  ├── crossfire/          its two reviewer agents are in crossfire/agents/
  ├── on-loop/
  ├── sniff/              its checker agent is in sniff/agents/
+ ├── pr-review/          its three agents are in pr-review/agents/, its hooks in pr-review/hooks/
  └── chat-apps/          skills for the ChatGPT and claude.ai apps, uploaded as ZIPs; not a plugin
  guides/
  ├── README.md           the index of guides

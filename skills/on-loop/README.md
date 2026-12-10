@@ -895,6 +895,7 @@ The routing by state, shortened (the full table is in [references/routing.md](re
 | a bare "resume", with a "Resume here" block | checkpoint resumes | already working | checkpoint resumes | checkpoint re-arms a `reason checkpoint` pause only | not answered by the loop |
 | "I'm going to sleep", "keep working while I'm away", "work overnight", "I'm stepping away" | away-loop arms | already armed | the on-loop stays armed and sets its away mark, in any wording; posture becomes AWAY | away-loop does not arm: one line says the on-loop owns the session | away-loop arms |
 | "review", "keep/veto/change <ids>" | no skill | no skill | the on-loop | the on-loop | the on-loop |
+| a typed `/pr-review` (asking in words, "review this PR", does not start it: it is manual only, and Claude may answer with its own review or the built-in `/code-review`; a bare "review" is the row above) | pr-review | pr-review | pr-review | pr-review | pr-review |
 | "stop the loop", "pause the loop" | nothing to stop | away-loop answers | stop / pause | stop (pause: already paused) | nothing to stop |
 | other "stop ..." | no skill | away-loop stops | not a stop: answered | not a stop: answered | no skill |
 | "wrap up", "close out", "close this initiative", "clean up old todo lists" | todo-sync closes its part | todo-sync, after away-loop has stopped | todo-sync closes its part; it never deletes the list or the loop's blocks | same | todo-sync closes it out; pending entries stay in the ledger |
