@@ -31,7 +31,7 @@
       "source": "./skills/checkpoint",
       "skills": ".",
       "description": "Brings a session's work to a safe stopping point before a restart, records exactly where it stands, and resumes from that record afterwards.",
-      "version": "0.2.3",
+      "version": "0.2.4",
       "author": {
         "name": "Sharvil Kadam",
         "url": "https://github.com/sharvilk"
@@ -95,11 +95,32 @@
       ]
     },
     {
+      "name": "pr-review",
+      "source": "./skills/pr-review",
+      "skills": ".",
+      "description": "Reviews a pull request (or a branch before one exists) the way a careful colleague would: traces each changed flow, checks callers outside the diff, tries to disprove every serious finding with independent agents, and drafts a report with proof. It never posts on its own.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Sharvil Kadam",
+        "url": "https://github.com/sharvilk"
+      },
+      "license": "Apache-2.0",
+      "repository": "https://github.com/sharvilk/agents",
+      "homepage": "https://github.com/sharvilk/agents",
+      "keywords": [
+        "review",
+        "pull-request",
+        "code-review",
+        "subagents",
+        "github"
+      ]
+    },
+    {
       "name": "on-loop",
       "source": "./skills/on-loop",
       "skills": ".",
       "description": "Keeps a session working a project's roadmap while you come and go: one item at a time on its own branches, each decision logged with an exact undo for you to keep, change or veto.",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "author": {
         "name": "Sharvil Kadam",
         "url": "https://github.com/sharvilk"
